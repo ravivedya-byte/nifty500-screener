@@ -208,7 +208,15 @@
     "substack_url": ""
   },
   "SILVERTUC": {
-    "date_assessed": "2026-11-26",
+    "date_assessed": "2026-11-27",
+    "score": 0,
+    "verdict": "FAIL",
+    "snapshot": "Assessment unavailable.",
+    "ar_used": false,
+    "substack_url": ""
+  },
+  "SIYSIL": {
+    "date_assessed": "2026-12-01",
     "score": 0,
     "verdict": "FAIL",
     "snapshot": "Assessment unavailable.",
