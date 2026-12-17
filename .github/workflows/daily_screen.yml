@@ -1,13 +1,12 @@
 name: NSE Investment Screener
 
+# v3.1 schedule: screen Monday and Thursday after market close.
+# Power Automate copies the results to OneDrive on Tuesday and Friday at 9:30 AM IST,
+# and the scheduled Copilot prompt reviews them at 10:30 AM IST.
 on:
   schedule:
-    # Monday 5:30 PM IST = 12:00 PM UTC
-    - cron: '0 12 * * 1'
-    # Tuesday–Friday 5:30 PM IST = 12:00 PM UTC
-    - cron: '0 12 * * 2-5'
-    # Saturday 10:00 AM IST = 04:30 AM UTC
-    - cron: '30 4 * * 6'
+    # Monday and Thursday 5:30 PM IST = 12:00 PM UTC
+    - cron: '0 12 * * 1,4'
 
   workflow_dispatch:
     inputs:
@@ -18,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
 
 jobs:
   screen:
@@ -40,14 +43,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Run offline tests
+        run: python -m pytest -q
+
       - name: Set run mode
-        id: mode
         run: |
-          DAY=$(date +%u)  # 1=Mon ... 7=Sun
           INPUT_MODE="${{ github.event.inputs.mode }}"
           if [ "$INPUT_MODE" = "weekly_report" ]; then
-            echo "SCREENER_MODE=weekly_report" >> $GITHUB_ENV
-          elif [ "$DAY" = "6" ]; then
             echo "SCREENER_MODE=weekly_report" >> $GITHUB_ENV
           else
             echo "SCREENER_MODE=screener" >> $GITHUB_ENV
@@ -55,11 +57,7 @@ jobs:
 
       - name: Run screener
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
-          ANTHROPIC_API_KEY:  ${{ secrets.ANTHROPIC_API_KEY }}
-          SEBI_RA_NUMBER:     ${{ secrets.SEBI_RA_NUMBER }}
-          SUBSTACK_BASE_URL:  ${{ secrets.SUBSTACK_BASE_URL }}
+          AI_PROVIDER: copilot
         run: python screener.py
 
       - name: Commit updated data files
@@ -67,6 +65,10 @@ jobs:
           git config --global user.name  "Alpha Watch Bot"
           git config --global user.email "actions@github.com"
           git add data/ || true
-          git diff --staged --quiet || git commit -m "chore: update watchlist data [skip ci]"
-          git push || true
-
+          for f in ai_queue.json ai_assessments_log.json watchlist_log.json near_miss_log.csv \
+                   alerts_log.json performance_log.json copilot_review_queue.md email_digest.md; do
+            [ -f "$f" ] && git add "$f" || true
+          done
+          git diff --staged --quiet || git commit -m "Data: $(date +%Y-%m-%d) [${SCREENER_MODE}] [skip ci]"
+          git pull --rebase || true
+          git push
