@@ -1,6 +1,6 @@
 # Copilot review queue (2026-12-17)
 
-34 stocks pending. Next 5 below.
+38 stocks pending. Next 5 below.
 
 ## SIYSIL: Siyaram Silk Mills Ltd
 - Sector: Consumer Cyclical / Textile Manufacturing

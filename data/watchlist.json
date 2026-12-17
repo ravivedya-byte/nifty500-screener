@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-16",
-  "total_scanned": 2654,
-  "total_qualified": 30,
+  "last_updated": "2026-12-17",
+  "total_scanned": 2656,
+  "total_qualified": 9,
   "stocks": [
     {
       "symbol": "ACE",
@@ -9,30 +9,6 @@
       "sector": "",
       "market_cap_cr": null,
       "date_added": "2026-05-07",
-      "metrics": {}
-    },
-    {
-      "symbol": "ADANIPOWER",
-      "name": "ADANIPOWER",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-05-07",
-      "metrics": {}
-    },
-    {
-      "symbol": "CEINSYS",
-      "name": "CEINSYS",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-05-07",
-      "metrics": {}
-    },
-    {
-      "symbol": "CEMPRO",
-      "name": "CEMPRO",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-05-08",
       "metrics": {}
     },
     {
@@ -44,60 +20,22 @@
       "metrics": {}
     },
     {
-      "symbol": "GOKULAGRO",
-      "name": "GOKULAGRO",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-06-11",
-      "metrics": {}
-    },
-    {
-      "symbol": "GPTINFRA",
-      "name": "GPTINFRA",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-06-15",
-      "metrics": {}
-    },
-    {
-      "symbol": "GULFOILLUB",
-      "name": "GULFOILLUB",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-06-17",
-      "metrics": {}
-    },
-    {
-      "symbol": "HBLENGINE",
-      "name": "HBLENGINE",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-07-06",
-      "metrics": {}
-    },
-    {
-      "symbol": "JAIBALAJI",
-      "name": "JAIBALAJI",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-07-08",
-      "metrics": {}
-    },
-    {
-      "symbol": "POWERICA",
-      "name": "POWERICA",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-11-06",
-      "metrics": {}
-    },
-    {
-      "symbol": "SILVERTUC",
-      "name": "SILVERTUC",
-      "sector": "",
-      "market_cap_cr": null,
-      "date_added": "2026-11-27",
-      "metrics": {}
+      "symbol": "SIYSIL",
+      "name": "Siyaram Silk Mills Ltd",
+      "sector": "Consumer Cyclical",
+      "market_cap_cr": 2612.2,
+      "date_added": "2026-05-05",
+      "metrics": {
+        "de_ratio": 0.31,
+        "roe": 16.1,
+        "revenue_cagr_5y": 17.7,
+        "fcf_to_pat": 8.98,
+        "promoter_holding": 67.45,
+        "promoter_pledge": 0,
+        "peg_ratio": 0.1,
+        "roce_3y_avg": 19.0,
+        "pe_ratio": 12.7
+      }
     },
     {
       "symbol": "SKIPPER",
@@ -691,6 +629,78 @@
         "peg_ratio": 0.57,
         "roce_3y_avg": 23.7,
         "pe_ratio": 18.1
+      }
+    },
+    {
+      "symbol": "ADOR",
+      "name": "Ador Welding Ltd",
+      "sector": "Industrials",
+      "market_cap_cr": 2367.9,
+      "date_added": "2026-12-17",
+      "metrics": {
+        "de_ratio": 0.05,
+        "roe": 15.8,
+        "revenue_cagr_5y": 23.0,
+        "fcf_to_pat": 0.98,
+        "promoter_holding": 53.65,
+        "promoter_pledge": 0,
+        "peg_ratio": 0.71,
+        "roce_3y_avg": 23.3,
+        "pe_ratio": 20.1
+      }
+    },
+    {
+      "symbol": "FORCEMOT",
+      "name": "Force Motors Ltd",
+      "sector": "Consumer Cyclical",
+      "market_cap_cr": 33665.3,
+      "date_added": "2026-12-17",
+      "metrics": {
+        "de_ratio": 0.0,
+        "roe": 29.2,
+        "revenue_cagr_5y": 25.4,
+        "fcf_to_pat": 1.08,
+        "promoter_holding": 61.63,
+        "promoter_pledge": 0,
+        "peg_ratio": 0.36,
+        "roce_3y_avg": 34.9,
+        "pe_ratio": 32.2
+      }
+    },
+    {
+      "symbol": "GPTHEALTH",
+      "name": "GPT Healthcare Ltd",
+      "sector": "Healthcare",
+      "market_cap_cr": 1091.3,
+      "date_added": "2026-12-17",
+      "metrics": {
+        "de_ratio": 0.61,
+        "roe": 28.5,
+        "revenue_cagr_5y": 26.1,
+        "fcf_to_pat": 1.01,
+        "promoter_holding": 65.57,
+        "promoter_pledge": 0,
+        "peg_ratio": 0.28,
+        "roce_3y_avg": 19.4,
+        "pe_ratio": 26.2
+      }
+    },
+    {
+      "symbol": "JAIBALAJI",
+      "name": "Jai Balaji Industries Ltd",
+      "sector": "Basic Materials",
+      "market_cap_cr": 6424.1,
+      "date_added": "2026-12-17",
+      "metrics": {
+        "de_ratio": 0.21,
+        "roe": 30.7,
+        "revenue_cagr_5y": 15.7,
+        "fcf_to_pat": 0.83,
+        "promoter_holding": 64.84,
+        "promoter_pledge": 0,
+        "peg_ratio": 0.57,
+        "roce_3y_avg": 32.9,
+        "pe_ratio": 21.9
       }
     }
   ]

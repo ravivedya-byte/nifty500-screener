@@ -1,20 +1,40 @@
 {
  "generated": "2026-12-17",
- "last_run": "2026-12-16",
- "total_scanned": 2654,
- "total_qualified": 30,
+ "last_run": "2026-12-17",
+ "total_scanned": 2656,
+ "total_qualified": 9,
  "new_this_run": [
-  "CARRARO",
-  "KALYANKJIL",
-  "NBCC",
-  "TENNIND",
-  "TPLPLASTEH"
+  "ADOR",
+  "FORCEMOT",
+  "GPTHEALTH"
  ],
  "exits_this_run": [
-  "JYOTICNC",
-  "MUFTI"
+  "ADANIPOWER",
+  "ALLDIGI",
+  "CARRARO",
+  "CEINSYS",
+  "CEMPRO",
+  "ECOSMOBLTY",
+  "GOKULAGRO",
+  "GPTINFRA",
+  "GULFOILLUB",
+  "HBLENGINE",
+  "ITDC",
+  "KALYANKJIL",
+  "LCL",
+  "NBCC",
+  "PANACHE",
+  "POWERICA",
+  "SEAMECLTD",
+  "SILVERTUC",
+  "SKIPPER",
+  "TARIL",
+  "TPLPLASTEH",
+  "VADILALIND",
+  "VIKRAMSOLR",
+  "WELCORP"
  ],
- "pending_ai_reviews": 34,
+ "pending_ai_reviews": 38,
  "completed_ai_reviews": 11,
  "run_history": [
   {
@@ -120,6 +140,10 @@
   {
    "date": "2026-11-27",
    "qualified": 30
+  },
+  {
+   "date": "2026-12-17",
+   "qualified": 9
   }
  ],
  "watchlist": [
@@ -141,47 +165,6 @@
    }
   },
   {
-   "symbol": "ADANIPOWER",
-   "date_added": "2026-05-07",
-   "on_latest_run": true,
-   "name": "ADANIPOWER",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "CEINSYS",
-   "date_added": "2026-05-07",
-   "on_latest_run": true,
-   "name": "CEINSYS",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "CEMPRO",
-   "date_added": "2026-05-08",
-   "on_latest_run": true,
-   "name": "CEMPRO",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "ASSESSED",
-    "verdict": "STRONG PASS",
-    "score": 8,
-    "date": "2026-05-08",
-    "moat": null,
-    "summary": "Cemindia Projects Ltd, listed on the NSE under the ticker CEMPRO, appears to operate within the engineering and construction segment of India's industrials sector. While a detailed business description is not available in this review, companies of this profile typically serve infrastructure, industrial, or civil construction clients, often including both public sector undertakings and private developers. The firm's scale, reflected in a market capitalisation of approximately Rs 15,680 crore, suggests a reasonably established operational footprint rather than an early-stage enterprise. Further "
-   }
-  },
-  {
    "symbol": "CHENNPETRO",
    "date_added": "2026-05-08",
    "on_latest_run": true,
@@ -199,93 +182,84 @@
    }
   },
   {
-   "symbol": "GOKULAGRO",
-   "date_added": "2026-06-11",
-   "on_latest_run": true,
-   "name": "GOKULAGRO",
-   "metrics": {},
+   "symbol": "SIYSIL",
+   "date_added": "2026-05-05",
+   "on_latest_run": false,
+   "name": "Siyaram Silk Mills Ltd",
+   "sector": "Consumer Cyclical",
+   "industry": "Textile Manufacturing",
+   "market_cap_cr": 2612.2,
+   "metrics": {
+    "roe": 16.1,
+    "de_ratio": 0.31,
+    "roce_3y_avg": 19.0,
+    "revenue_growth_5y": 17.7,
+    "fcf_to_pat": 8.98,
+    "fcf_method": null,
+    "promoter_holding": 67.45,
+    "promoter_pledge": null,
+    "peg_ratio": 0.1,
+    "pe_ratio": 12.7
+   },
+   "criteria": {
+    "Market Cap": {
+     "value": 2612.2,
+     "pass": true,
+     "label": "Rs2,612Cr"
+    },
+    "Debt / Equity": {
+     "value": 0.31,
+     "pass": true,
+     "label": "0.31"
+    },
+    "ROE": {
+     "value": 16.1,
+     "pass": true,
+     "label": "16.1%"
+    },
+    "Revenue CAGR 5Y": {
+     "value": 17.7,
+     "pass": true,
+     "label": "17.7%"
+    },
+    "Avg ROCE (3Y)": {
+     "value": 19.0,
+     "pass": true,
+     "label": "19.0%  hist:[28.8, 28.3, 21.8, 17.9, 17.4]"
+    },
+    "FCF / PAT": {
+     "value": 8.98,
+     "pass": true,
+     "label": "8.98"
+    },
+    "Promoter Holding": {
+     "value": 67.45,
+     "pass": true,
+     "label": "67.5%"
+    },
+    "Promoter Pledge": {
+     "value": null,
+     "pass": true,
+     "label": "0%(nil)"
+    },
+    "PEG Ratio": {
+     "value": 0.1,
+     "pass": true,
+     "label": "0.10"
+    }
+   },
    "soft_flags": [],
-   "data_checks": [],
    "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "GPTINFRA",
-   "date_added": "2026-06-15",
-   "on_latest_run": true,
-   "name": "GPTINFRA",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "GULFOILLUB",
-   "date_added": "2026-06-17",
-   "on_latest_run": true,
-   "name": "GULFOILLUB",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "HBLENGINE",
-   "date_added": "2026-07-06",
-   "on_latest_run": true,
-   "name": "HBLENGINE",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "JAIBALAJI",
-   "date_added": "2026-07-08",
-   "on_latest_run": true,
-   "name": "JAIBALAJI",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "POWERICA",
-   "date_added": "2026-11-06",
-   "on_latest_run": true,
-   "name": "POWERICA",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
-  },
-  {
-   "symbol": "SILVERTUC",
-   "date_added": "2026-11-27",
-   "on_latest_run": true,
-   "name": "SILVERTUC",
-   "metrics": {},
-   "soft_flags": [],
-   "data_checks": [],
-   "ai": {
-    "status": "NONE"
-   }
+    "status": "PENDING"
+   },
+   "data_checks": [
+    "FCF/PAT above 5"
+   ]
   },
   {
    "symbol": "SKIPPER",
    "date_added": "2026-05-05",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Skipper Ltd",
    "sector": "Industrials",
    "industry": "Engineering & Construction",
@@ -512,7 +486,7 @@
   {
    "symbol": "TARIL",
    "date_added": "2026-05-05",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Transformers & Rectifiers India Ltd",
    "sector": "Industrials",
    "industry": "Electrical Equipment & Parts",
@@ -585,7 +559,7 @@
   {
    "symbol": "VADILALIND",
    "date_added": "2026-05-05",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Vadilal Industries Ltd",
    "sector": "Consumer Defensive",
    "industry": "Packaged Foods",
@@ -738,7 +712,7 @@
   {
    "symbol": "ALLDIGI",
    "date_added": "2026-05-07",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Alldigi Tech Ltd",
    "sector": "Industrials",
    "industry": "Specialty Business Services",
@@ -1251,7 +1225,7 @@
   {
    "symbol": "SEAMECLTD",
    "date_added": "2026-06-02",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "SEAMEC Ltd",
    "sector": "Industrials",
    "industry": "Marine Shipping",
@@ -1616,7 +1590,7 @@
   {
    "symbol": "WELCORP",
    "date_added": "2026-07-24",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Welspun Corp Ltd",
    "sector": "Basic Materials",
    "industry": "Steel",
@@ -1691,7 +1665,7 @@
   {
    "symbol": "ITDC",
    "date_added": "2026-08-18",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "India Tourism Development Corporation Ltd",
    "sector": "Consumer Cyclical",
    "industry": "Lodging",
@@ -1764,7 +1738,7 @@
   {
    "symbol": "ECOSMOBLTY",
    "date_added": "2026-11-06",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Ecos (India) Mobility & Hospitality Ltd",
    "sector": "Industrials",
    "industry": "Rental & Leasing Services",
@@ -2062,7 +2036,7 @@
   {
    "symbol": "LCL",
    "date_added": "2026-11-06",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Lohia Corp Ltd",
    "sector": "Industrials",
    "industry": "Specialty Industrial Machinery",
@@ -2211,7 +2185,7 @@
   {
    "symbol": "NBCC",
    "date_added": "2026-11-06",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "NBCC (India) Ltd",
    "sector": "Industrials",
    "industry": "Engineering & Construction",
@@ -2284,7 +2258,7 @@
   {
    "symbol": "PANACHE",
    "date_added": "2026-11-06",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Panache Digilife Ltd",
    "sector": "Technology",
    "industry": "Communication Equipment",
@@ -2357,7 +2331,7 @@
   {
    "symbol": "VIKRAMSOLR",
    "date_added": "2026-11-06",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Vikram Solar Ltd",
    "sector": "Technology",
    "industry": "Solar",
@@ -2430,7 +2404,7 @@
   {
    "symbol": "CARRARO",
    "date_added": "2026-11-27",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Carraro India Ltd",
    "sector": "Consumer Cyclical",
    "industry": "Auto Parts",
@@ -2503,7 +2477,7 @@
   {
    "symbol": "KALYANKJIL",
    "date_added": "2026-11-27",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "Kalyan Jewellers India Ltd",
    "sector": "Consumer Cyclical",
    "industry": "Luxury Goods",
@@ -2651,7 +2625,7 @@
   {
    "symbol": "TPLPLASTEH",
    "date_added": "2026-11-27",
-   "on_latest_run": true,
+   "on_latest_run": false,
    "name": "TPL Plastech Ltd",
    "sector": "Consumer Cyclical",
    "industry": "Packaging & Containers",
@@ -2722,424 +2696,611 @@
     "status": "PENDING"
    },
    "data_checks": []
+  },
+  {
+   "symbol": "ADOR",
+   "date_added": "2026-12-17",
+   "on_latest_run": true,
+   "name": "Ador Welding Ltd",
+   "sector": "Industrials",
+   "industry": "Specialty Industrial Machinery",
+   "market_cap_cr": 2367.9,
+   "metrics": {
+    "roe": 15.8,
+    "de_ratio": 0.05,
+    "roce_3y_avg": 23.3,
+    "revenue_growth_5y": 23.0,
+    "fcf_to_pat": 0.98,
+    "fcf_method": "cfo_minus_capex",
+    "promoter_holding": 53.65,
+    "promoter_pledge": null,
+    "peg_ratio": 0.71,
+    "pe_ratio": 20.1
+   },
+   "criteria": {
+    "Market Cap": {
+     "value": 2367.9,
+     "pass": true,
+     "label": "Rs2,368Cr"
+    },
+    "Debt / Equity": {
+     "value": 0.05,
+     "pass": true,
+     "label": "0.05"
+    },
+    "ROE": {
+     "value": 15.8,
+     "pass": true,
+     "label": "15.8%"
+    },
+    "Revenue CAGR 5Y": {
+     "value": 23.0,
+     "pass": true,
+     "label": "23.0%"
+    },
+    "Avg ROCE (3Y)": {
+     "value": 23.3,
+     "pass": true,
+     "label": "23.3%"
+    },
+    "FCF / PAT": {
+     "value": 0.98,
+     "pass": true,
+     "label": "0.98"
+    },
+    "Promoter Holding": {
+     "value": 53.65,
+     "pass": true,
+     "label": "53.6%"
+    },
+    "Promoter Pledge": {
+     "value": null,
+     "pass": true,
+     "label": "Unverified"
+    },
+    "PEG Ratio": {
+     "value": 0.71,
+     "pass": true,
+     "label": "0.71"
+    }
+   },
+   "soft_flags": [
+    "Promoter pledge unverified (check NSE/BSE filings)"
+   ],
+   "ai": {
+    "status": "PENDING"
+   },
+   "data_checks": []
+  },
+  {
+   "symbol": "FORCEMOT",
+   "date_added": "2026-12-17",
+   "on_latest_run": true,
+   "name": "Force Motors Ltd",
+   "sector": "Consumer Cyclical",
+   "industry": "Auto Manufacturers",
+   "market_cap_cr": 33665.3,
+   "metrics": {
+    "roe": 29.2,
+    "de_ratio": 0.0,
+    "roce_3y_avg": 34.9,
+    "revenue_growth_5y": 25.4,
+    "fcf_to_pat": 1.08,
+    "fcf_method": "cfo_minus_capex",
+    "promoter_holding": 61.63,
+    "promoter_pledge": null,
+    "peg_ratio": 0.36,
+    "pe_ratio": 32.2
+   },
+   "criteria": {
+    "Market Cap": {
+     "value": 33665.3,
+     "pass": true,
+     "label": "Rs33,665Cr"
+    },
+    "Debt / Equity": {
+     "value": 0.0,
+     "pass": true,
+     "label": "0.00"
+    },
+    "ROE": {
+     "value": 29.2,
+     "pass": true,
+     "label": "29.2%"
+    },
+    "Revenue CAGR 5Y": {
+     "value": 25.4,
+     "pass": true,
+     "label": "25.4%"
+    },
+    "Avg ROCE (3Y)": {
+     "value": 34.9,
+     "pass": true,
+     "label": "34.9%"
+    },
+    "FCF / PAT": {
+     "value": 1.08,
+     "pass": true,
+     "label": "1.08"
+    },
+    "Promoter Holding": {
+     "value": 61.63,
+     "pass": true,
+     "label": "61.6%"
+    },
+    "Promoter Pledge": {
+     "value": null,
+     "pass": true,
+     "label": "Unverified"
+    },
+    "PEG Ratio": {
+     "value": 0.36,
+     "pass": true,
+     "label": "0.36"
+    }
+   },
+   "soft_flags": [
+    "Promoter pledge unverified (check NSE/BSE filings)"
+   ],
+   "ai": {
+    "status": "PENDING"
+   },
+   "data_checks": []
+  },
+  {
+   "symbol": "GPTHEALTH",
+   "date_added": "2026-12-17",
+   "on_latest_run": true,
+   "name": "GPT Healthcare Ltd",
+   "sector": "Healthcare",
+   "industry": "Medical Care Facilities",
+   "market_cap_cr": 1091.3,
+   "metrics": {
+    "roe": 28.5,
+    "de_ratio": 0.61,
+    "roce_3y_avg": 19.4,
+    "revenue_growth_5y": 26.1,
+    "fcf_to_pat": 1.01,
+    "fcf_method": "cfo_plus_cfi_fallback",
+    "promoter_holding": 65.57,
+    "promoter_pledge": null,
+    "peg_ratio": 0.28,
+    "pe_ratio": 26.2
+   },
+   "criteria": {
+    "Market Cap": {
+     "value": 1091.3,
+     "pass": true,
+     "label": "Rs1,091Cr"
+    },
+    "Debt / Equity": {
+     "value": 0.61,
+     "pass": true,
+     "label": "0.61"
+    },
+    "ROE": {
+     "value": 28.5,
+     "pass": true,
+     "label": "28.5%"
+    },
+    "Revenue CAGR 5Y": {
+     "value": 26.1,
+     "pass": true,
+     "label": "26.1%"
+    },
+    "Avg ROCE (3Y)": {
+     "value": 19.4,
+     "pass": true,
+     "label": "19.4%"
+    },
+    "FCF / PAT": {
+     "value": 1.01,
+     "pass": true,
+     "label": "1.01"
+    },
+    "Promoter Holding": {
+     "value": 65.57,
+     "pass": true,
+     "label": "65.6%"
+    },
+    "Promoter Pledge": {
+     "value": null,
+     "pass": true,
+     "label": "Unverified"
+    },
+    "PEG Ratio": {
+     "value": 0.28,
+     "pass": true,
+     "label": "0.28"
+    }
+   },
+   "soft_flags": [
+    "Promoter pledge unverified (check NSE/BSE filings)",
+    "FCF/PAT uses investing-cash-flow fallback"
+   ],
+   "ai": {
+    "status": "PENDING"
+   },
+   "data_checks": []
+  },
+  {
+   "symbol": "JAIBALAJI",
+   "date_added": "2026-12-17",
+   "on_latest_run": true,
+   "name": "Jai Balaji Industries Ltd",
+   "sector": "Basic Materials",
+   "industry": "Steel",
+   "market_cap_cr": 6424.1,
+   "metrics": {
+    "roe": 30.7,
+    "de_ratio": 0.21,
+    "roce_3y_avg": 32.9,
+    "revenue_growth_5y": 15.7,
+    "fcf_to_pat": 0.83,
+    "fcf_method": "cfo_minus_capex",
+    "promoter_holding": 64.84,
+    "promoter_pledge": null,
+    "peg_ratio": 0.57,
+    "pe_ratio": 21.9
+   },
+   "criteria": {
+    "Market Cap": {
+     "value": 6424.1,
+     "pass": true,
+     "label": "Rs6,424Cr"
+    },
+    "Debt / Equity": {
+     "value": 0.21,
+     "pass": true,
+     "label": "0.21"
+    },
+    "ROE": {
+     "value": 30.7,
+     "pass": true,
+     "label": "30.7%"
+    },
+    "Revenue CAGR 5Y": {
+     "value": 15.7,
+     "pass": true,
+     "label": "15.7%"
+    },
+    "Avg ROCE (3Y)": {
+     "value": 32.9,
+     "pass": true,
+     "label": "32.9%"
+    },
+    "FCF / PAT": {
+     "value": 0.83,
+     "pass": true,
+     "label": "0.83"
+    },
+    "Promoter Holding": {
+     "value": 64.84,
+     "pass": true,
+     "label": "64.8%"
+    },
+    "Promoter Pledge": {
+     "value": null,
+     "pass": true,
+     "label": "Unverified"
+    },
+    "PEG Ratio": {
+     "value": 0.57,
+     "pass": true,
+     "label": "0.57"
+    }
+   },
+   "soft_flags": [
+    "Promoter pledge unverified (check NSE/BSE filings)",
+    "Operating margin contracting over last 3 years"
+   ],
+   "ai": {
+    "status": "PENDING"
+   },
+   "data_checks": []
   }
  ],
  "near_misses_latest_run": [
   {
-   "date": "2026-11-27",
-   "symbol": "AEROPLANE",
-   "name": "Amir Chand Jagdish Kumar (Exports) Ltd",
-   "failed_rule": "Avg ROCE (3Y)",
-   "value": "14.3%",
-   "threshold_or_note": "20.6"
+   "date": "2026-12-17",
+   "symbol": "ACGL",
+   "name": "Automobile Corporation Of Goa Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.58"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "ALUFLUOR",
+   "name": "Alufluoride Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.57"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "AMANTA",
    "name": "Amanta Healthcare Ltd",
    "failed_rule": "Avg ROCE (3Y)",
-   "value": "17.9%",
-   "threshold_or_note": "0.6"
+   "value": "17.9%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "AMRUTANJAN",
-   "name": "Amrutanjan Health Care Ltd",
-   "failed_rule": "FCF / PAT",
-   "value": "0.64",
-   "threshold_or_note": "14.7"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "ANTELOPUS",
-   "name": "Antelopus Selan Energy Ltd",
-   "failed_rule": "FCF / PAT",
-   "value": "0.68",
-   "threshold_or_note": "9.3"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "APARINDS",
-   "name": "Apar Industries Ltd",
-   "failed_rule": "PEG Ratio",
-   "value": "1.11",
-   "threshold_or_note": "11.0"
-  },
-  {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "ARIES",
    "name": "Aries Agro Ltd",
    "failed_rule": "ROE",
-   "value": "12.7%",
-   "threshold_or_note": "15.3"
+   "value": "12.7%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "BANCOINDIA",
-   "name": "Banco Products (India) Ltd",
+   "date": "2026-12-17",
+   "symbol": "ARROWGREEN",
+   "name": "Arrow Greentech Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.71",
-   "threshold_or_note": "5.3"
+   "value": "0.69"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "BASF",
-   "name": "BASF India Ltd",
-   "failed_rule": "ROE",
-   "value": "11.0%",
-   "threshold_or_note": "26.7"
+   "date": "2026-12-17",
+   "symbol": "AUTOAXLES",
+   "name": "Automotive Axles Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.71"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "BHARTIARTL",
-   "name": "Bharti Airtel Ltd",
-   "failed_rule": "Debt / Equity",
-   "value": "1.26",
-   "threshold_or_note": "26.0"
+   "date": "2026-12-17",
+   "symbol": "BBTC",
+   "name": "The Bombay Burmah Trading Corporation Ltd",
+   "failed_rule": "Revenue CAGR 5Y",
+   "value": "7.3%"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "BLUEDART",
    "name": "Blue Dart Express Ltd",
    "failed_rule": "Revenue CAGR 5Y",
-   "value": "8.3%",
-   "threshold_or_note": "17.0"
+   "value": "8.3%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "COALINDIA",
-   "name": "Coal India Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.4%",
-   "threshold_or_note": "6.0"
+   "date": "2026-12-17",
+   "symbol": "CEMPRO",
+   "name": "Cemindia Projects Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "DEEPINDS",
-   "name": "Deep Industries Ltd",
-   "failed_rule": "Avg ROCE (3Y)",
-   "value": "15.0%",
-   "threshold_or_note": "16.7"
+   "date": "2026-12-17",
+   "symbol": "CRIZAC",
+   "name": "Crizac Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.53"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "DLINKINDIA",
+   "name": "D-Link India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.53"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ENRIN",
+   "name": "Siemens Energy India Ltd",
+   "failed_rule": "PEG Ratio",
+   "value": "1.10"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "ESDS",
    "name": "ESDS Software Solution Ltd",
    "failed_rule": "Promoter Holding",
-   "value": "39.5%",
-   "threshold_or_note": "12.3"
+   "value": "39.5%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "FORCEMOT",
-   "name": "Force Motors Ltd",
+   "date": "2026-12-17",
+   "symbol": "GLOBAL",
+   "name": "Global Education Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.68",
-   "threshold_or_note": "9.3"
+   "value": "0.61"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "GANDHAR",
-   "name": "Gandhar Oil Refinery (India) Ltd",
-   "failed_rule": "ROE",
-   "value": "10.5%",
-   "threshold_or_note": "30.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "GANESHHOU",
-   "name": "Ganesh Housing Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.0%",
-   "threshold_or_note": "10.0"
-  },
-  {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "GMRAIRPORT",
    "name": "GMR Airports Ltd",
    "failed_rule": "Avg ROCE (3Y)",
-   "value": "12.7%",
-   "threshold_or_note": "29.4"
+   "value": "12.7%"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "GPPL",
    "name": "Gujarat Pipavav Port Ltd",
    "failed_rule": "Promoter Holding",
-   "value": "44.0%",
-   "threshold_or_note": "2.2"
+   "value": "44.0%"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "GREENPANEL",
    "name": "Greenpanel Industries Ltd",
    "failed_rule": "ROE",
-   "value": "11.4%",
-   "threshold_or_note": "24.0"
+   "value": "11.4%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "GRSE",
-   "name": "Garden Reach Shipbuilders & Engineers Ltd",
+   "date": "2026-12-17",
+   "symbol": "GULFOILLUB",
+   "name": "Gulf Oil Lubricants India Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.56",
-   "threshold_or_note": "25.3"
+   "value": "0.61"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "HSCL",
-   "name": "Himadri Speciality Chemical Ltd",
+   "date": "2026-12-17",
+   "symbol": "HBLENGINE",
+   "name": "HBL Engineering Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.71",
-   "threshold_or_note": "5.3"
+   "value": "0.63"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "HYUNDAI",
-   "name": "Hyundai Motor India Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.3%",
-   "threshold_or_note": "7.0"
+   "date": "2026-12-17",
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "34.7%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "IOC",
-   "name": "Indian Oil Corporation Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.6%",
-   "threshold_or_note": "4.0"
+   "date": "2026-12-17",
+   "symbol": "HINDCOPPER",
+   "name": "Hindustan Copper Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.71"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "JITFINFRA",
+   "name": "JITF Infra Logistics Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "14.6%"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "JKSHAH",
    "name": "J.K. Shah Commerce Education Ltd",
    "failed_rule": "Promoter Holding",
-   "value": "32.0%",
-   "threshold_or_note": "28.8"
+   "value": "32.0%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "JSL",
-   "name": "Jindal Stainless Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "7.0%",
-   "threshold_or_note": "30.0"
-  },
-  {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "JYOTHYLAB",
    "name": "Jyothy Labs Ltd",
    "failed_rule": "PEG Ratio",
-   "value": "1.18",
-   "threshold_or_note": "18.0"
+   "value": "1.23"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "JYOTICNC",
-   "name": "Jyoti CNC Automation Ltd",
-   "failed_rule": "PEG Ratio",
-   "value": "1.21",
-   "threshold_or_note": "21.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "KIRLOSBROS",
-   "name": "Kirloskar Brothers Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.9%",
-   "threshold_or_note": "1.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "KKCL",
-   "name": "Kewal Kiran Clothing Ltd",
-   "failed_rule": "PEG Ratio",
-   "value": "1.26",
-   "threshold_or_note": "26.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "LALITHAA",
-   "name": "Lalithaa Jewellery Mart Ltd",
+   "date": "2026-12-17",
+   "symbol": "KALYANKJIL",
+   "name": "Kalyan Jewellers India Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.63",
-   "threshold_or_note": "16.0"
+   "value": "0.67"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "LGEINDIA",
+   "name": "LG Electronics India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.62"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "LTM",
    "name": "LTM Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.53",
-   "threshold_or_note": "29.3"
+   "value": "0.56"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "LUPIN",
    "name": "Lupin Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.73",
-   "threshold_or_note": "2.7"
+   "value": "0.73"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "MAZDOCK",
-   "name": "Mazagon Dock Shipbuilders Ltd",
+   "date": "2026-12-17",
+   "symbol": "MAYURUNIQ",
+   "name": "Mayur Uniquoters Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.71",
-   "threshold_or_note": "5.3"
+   "value": "0.61"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "MBEL",
-   "name": "M & B Engineering Ltd",
-   "failed_rule": "FCF / PAT",
-   "value": "0.59",
-   "threshold_or_note": "21.3"
-  },
-  {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "MRPL",
    "name": "Mangalore Refinery And Petrochemicals Ltd",
    "failed_rule": "ROE",
-   "value": "14.5%",
-   "threshold_or_note": "3.3"
+   "value": "14.5%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "NATIONALUM",
-   "name": "National Aluminium Company Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "7.6%",
-   "threshold_or_note": "24.0"
+   "date": "2026-12-17",
+   "symbol": "PATANJALI",
+   "name": "Patanjali Foods Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "12.8%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "ONWARDTEC",
-   "name": "Onward Technologies Ltd",
-   "failed_rule": "Promoter Holding",
-   "value": "40.2%",
-   "threshold_or_note": "10.7"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "ORIENTELEC",
-   "name": "Orient Electric Ltd",
-   "failed_rule": "Promoter Holding",
-   "value": "38.3%",
-   "threshold_or_note": "14.9"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "PDMJEPAPER",
-   "name": "Pudumjee Paper Products Ltd",
+   "date": "2026-12-17",
+   "symbol": "POWERICA",
+   "name": "Powerica Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.68",
-   "threshold_or_note": "9.3"
+   "value": "0.57"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "SCI",
-   "name": "Shipping Corporation of India Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "7.8%",
-   "threshold_or_note": "22.0"
+   "date": "2026-12-17",
+   "symbol": "SATIA",
+   "name": "Satia Industries Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "SEKURITIND",
+   "name": "Saint-Gobain Sekurit India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.63"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "SHILCTECH",
    "name": "Shilchar Technologies Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.65",
-   "threshold_or_note": "13.3"
+   "value": "0.63"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "SNOWMAN",
    "name": "Snowman Logistics Ltd",
    "failed_rule": "Avg ROCE (3Y)",
-   "value": "13.3%",
-   "threshold_or_note": "26.1"
+   "value": "13.3%"
   },
   {
-   "date": "2026-11-27",
-   "symbol": "SPLPETRO",
-   "name": "Supreme Petrochem Ltd",
-   "failed_rule": "ROE",
-   "value": "13.7%",
-   "threshold_or_note": "8.7"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "SUDARCOLOR",
-   "name": "Sudarshan Colorants India Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "7.4%",
-   "threshold_or_note": "26.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "SWARAJENG",
-   "name": "Swaraj Engines Ltd",
-   "failed_rule": "PEG Ratio",
-   "value": "1.22",
-   "threshold_or_note": "22.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "TALBROAUTO",
-   "name": "Talbros Automotive Components Ltd",
-   "failed_rule": "Avg ROCE (3Y)",
-   "value": "17.1%",
-   "threshold_or_note": "5.0"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "TATATECH",
-   "name": "Tata Technologies Ltd",
+   "date": "2026-12-17",
+   "symbol": "STEELCAS",
+   "name": "Steelcast Ltd",
    "failed_rule": "FCF / PAT",
-   "value": "0.74",
-   "threshold_or_note": "1.3"
+   "value": "0.62"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "THYROCARE",
    "name": "Thyrocare Technologies Ltd",
    "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.6%",
-   "threshold_or_note": "4.0"
+   "value": "9.6%"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "TIPSMUSIC",
    "name": "Tips Music Ltd",
    "failed_rule": "PEG Ratio",
-   "value": "1.14",
-   "threshold_or_note": "14.0"
+   "value": "1.11"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
    "symbol": "TMCV",
    "name": "Tata Motors Ltd",
    "failed_rule": "Promoter Holding",
-   "value": "42.5%",
-   "threshold_or_note": "5.5"
+   "value": "42.5%"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-17",
+   "symbol": "TPLPLASTEH",
+   "name": "TPL Plastech Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.59"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TRAVELFOOD",
+   "name": "Travel Food Services Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.65"
+  },
+  {
+   "date": "2026-12-17",
    "symbol": "TVSELECT",
    "name": "TVS Electronics Ltd",
    "failed_rule": "ROE",
-   "value": "11.6%",
-   "threshold_or_note": "22.7"
-  },
-  {
-   "date": "2026-11-27",
-   "symbol": "VEEDOL",
-   "name": "Veedol Corporation Ltd",
-   "failed_rule": "Revenue CAGR 5Y",
-   "value": "9.4%",
-   "threshold_or_note": "6.0"
+   "value": "11.6%"
   }
  ],
  "portfolio": {
