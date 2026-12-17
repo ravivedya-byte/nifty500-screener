@@ -60,13 +60,17 @@ jobs:
           AI_PROVIDER: copilot
         run: python screener.py
 
+      - name: Build dashboard data for Copilot
+        run: python build_dashboard_data.py
+
       - name: Commit updated data files
         run: |
           git config --global user.name  "Alpha Watch Bot"
           git config --global user.email "actions@github.com"
           git add data/ || true
           for f in ai_queue.json ai_assessments_log.json watchlist_log.json near_miss_log.csv \
-                   alerts_log.json performance_log.json copilot_review_queue.md email_digest.md; do
+                   alerts_log.json performance_log.json copilot_review_queue.md email_digest.md \
+                   dashboard_data.json; do
             [ -f "$f" ] && git add "$f" || true
           done
           git diff --staged --quiet || git commit -m "Data: $(date +%Y-%m-%d) [${SCREENER_MODE}] [skip ci]"
