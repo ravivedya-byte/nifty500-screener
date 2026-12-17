@@ -3301,6 +3301,314 @@
    "name": "TVS Electronics Ltd",
    "failed_rule": "ROE",
    "value": "11.6%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ACGL",
+   "name": "Automobile Corporation Of Goa Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.58"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ALUFLUOR",
+   "name": "Alufluoride Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.57"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "AMANTA",
+   "name": "Amanta Healthcare Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "17.9%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ARIES",
+   "name": "Aries Agro Ltd",
+   "failed_rule": "ROE",
+   "value": "12.7%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ARROWGREEN",
+   "name": "Arrow Greentech Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.69"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "AUTOAXLES",
+   "name": "Automotive Axles Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.71"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "BBTC",
+   "name": "The Bombay Burmah Trading Corporation Ltd",
+   "failed_rule": "Revenue CAGR 5Y",
+   "value": "7.3%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "BLUEDART",
+   "name": "Blue Dart Express Ltd",
+   "failed_rule": "Revenue CAGR 5Y",
+   "value": "8.3%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "CEMPRO",
+   "name": "Cemindia Projects Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "CRIZAC",
+   "name": "Crizac Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.53"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "DLINKINDIA",
+   "name": "D-Link India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.53"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ENRIN",
+   "name": "Siemens Energy India Ltd",
+   "failed_rule": "PEG Ratio",
+   "value": "1.12"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ESDS",
+   "name": "ESDS Software Solution Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "39.5%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "GLOBAL",
+   "name": "Global Education Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "GMRAIRPORT",
+   "name": "GMR Airports Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "12.7%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "GPPL",
+   "name": "Gujarat Pipavav Port Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "44.0%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "GREENPANEL",
+   "name": "Greenpanel Industries Ltd",
+   "failed_rule": "ROE",
+   "value": "11.4%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "GULFOILLUB",
+   "name": "Gulf Oil Lubricants India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "HBLENGINE",
+   "name": "HBL Engineering Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.63"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "34.7%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "HINDCOPPER",
+   "name": "Hindustan Copper Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.71"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "JITFINFRA",
+   "name": "JITF Infra Logistics Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "14.6%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "JKSHAH",
+   "name": "J.K. Shah Commerce Education Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "32.0%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "JYOTHYLAB",
+   "name": "Jyothy Labs Ltd",
+   "failed_rule": "PEG Ratio",
+   "value": "1.21"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "KALYANKJIL",
+   "name": "Kalyan Jewellers India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.67"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "LGEINDIA",
+   "name": "LG Electronics India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.62"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "LODHA",
+   "name": "Lodha Developers Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "15.6%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "LTM",
+   "name": "LTM Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.56"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "LUPIN",
+   "name": "Lupin Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.73"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "MAYURUNIQ",
+   "name": "Mayur Uniquoters Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "MRPL",
+   "name": "Mangalore Refinery And Petrochemicals Ltd",
+   "failed_rule": "ROE",
+   "value": "14.5%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "PATANJALI",
+   "name": "Patanjali Foods Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "12.8%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "POWERICA",
+   "name": "Powerica Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.57"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "SATIA",
+   "name": "Satia Industries Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.61"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "SEKURITIND",
+   "name": "Saint-Gobain Sekurit India Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.63"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "SHILCTECH",
+   "name": "Shilchar Technologies Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.63"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "SNOWMAN",
+   "name": "Snowman Logistics Ltd",
+   "failed_rule": "Avg ROCE (3Y)",
+   "value": "13.3%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "STEELCAS",
+   "name": "Steelcast Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.62"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "THYROCARE",
+   "name": "Thyrocare Technologies Ltd",
+   "failed_rule": "Revenue CAGR 5Y",
+   "value": "9.6%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TIPSMUSIC",
+   "name": "Tips Music Ltd",
+   "failed_rule": "PEG Ratio",
+   "value": "1.13"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TMCV",
+   "name": "Tata Motors Ltd",
+   "failed_rule": "Promoter Holding",
+   "value": "42.5%"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TPLPLASTEH",
+   "name": "TPL Plastech Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.59"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TRAVELFOOD",
+   "name": "Travel Food Services Ltd",
+   "failed_rule": "FCF / PAT",
+   "value": "0.65"
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TVSELECT",
+   "name": "TVS Electronics Ltd",
+   "failed_rule": "ROE",
+   "value": "11.6%"
   }
  ],
  "portfolio": {
