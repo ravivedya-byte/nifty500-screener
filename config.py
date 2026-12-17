@@ -31,6 +31,13 @@ MAX_RECEIVABLES_RATIO = 1.3
 NEAR_MISS_MAX_FAILS   = 2
 NEAR_MISS_MAX_GAP_PCT = 30   # only log near-misses within 30% of threshold
 
+# AI assessment
+#   anthropic : call Claude API (needs ANTHROPIC_API_KEY)
+#   copilot   : write copilot_review_queue.md for a Copilot scheduled task
+#   off       : quant screen + Telegram only
+AI_PROVIDER     = os.getenv("AI_PROVIDER", "copilot")
+MAX_AI_ATTEMPTS = 3
+
 # Alerts
 ALERT_COOLDOWN_DAYS   = 30
 

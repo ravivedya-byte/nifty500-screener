@@ -1,5 +1,19 @@
 """
-NSE Investment Screener  v2.9
+NSE Investment Screener  v3.0
+Changes from v2.9:
+  FIX 1  FCF/PAT: FCF = CFO - capex (capex derived from fixed assets, CWIP and
+         depreciation) instead of CFO + total investing cash flow. Ratio is
+         sum(FCF)/sum(PAT) over the last 5 years instead of a mean of yearly
+         ratios, which blew up in years with tiny profits.
+  FIX 2  AI failures: API errors return verdict ERROR, never FAIL. Errored
+         stocks go back into the queue (up to MAX_AI_ATTEMPTS) instead of being
+         marked assessed and skipped forever. Credit/auth errors stop retries
+         for the run and send one Telegram ops alert.
+  FIX 3  Promoter pledge: missing data is labelled "unverified" and raised as
+         a soft flag, instead of being shown as "0% (nil)".
+  NEW    AI_PROVIDER = anthropic | copilot | off. "copilot" writes
+         copilot_review_queue.md for a Copilot scheduled task, no API key needed.
+  NEW    Atomic JSON writes (write to temp file, then rename).
 Changes from v2.8:
   ISIN_MAP built from NSE equity CSV at startup
   BSE code lookup uses BSE search API + screener.in fallback
@@ -14,7 +28,10 @@ from typing import Any, Dict, List, Optional, Tuple
 import pandas as pd
 import requests
 import yfinance as yf
-from anthropic import Anthropic
+try:
+    from anthropic import Anthropic
+except ImportError:  # optional when AI_PROVIDER != "anthropic"
+    Anthropic = None
 from bs4 import BeautifulSoup
 
 import config as cfg
@@ -84,9 +101,15 @@ def load_json(path, default):
     return default
 
 def save_json(path, data):
+    tmp = f"{path}.tmp"
     try:
-        with open(path,"w") as f: json.dump(data,f,indent=2,default=str)
-    except Exception as e: log.error(f"Save {path}: {e}")
+        d = os.path.dirname(path)
+        if d: os.makedirs(d, exist_ok=True)
+        with open(tmp, "w") as f: json.dump(data, f, indent=2, default=str)
+        os.replace(tmp, path)  # atomic: a crash never leaves a half-written log
+    except Exception as e:
+        log.error(f"Save {path}: {e}")
+        if os.path.exists(tmp): os.remove(tmp)
 
 
 # ── Universe ──────────────────────────────────────────────────────────────────
@@ -322,6 +345,54 @@ def lookup_bse_code(sym: str, company_name: str,
 
     return None
 
+def _align(series, from_years, to_years):
+    """Re-index a series onto another table's year columns (tables can differ)."""
+    m = dict(zip(from_years, series))
+    return [m.get(y) for y in to_years]
+
+
+def compute_fcf_to_pat(cfo, pat, fixed_assets, cwip, depreciation,
+                       cfi, years=5, min_years=3):
+    """
+    FCF / PAT over the last `years` years, as sum(FCF) / sum(PAT).
+
+    capex_t = (FixedAssets_t - FixedAssets_t-1) + (CWIP_t - CWIP_t-1) + Dep_t
+    FCF_t   = CFO_t - max(capex_t, 0)
+
+    Why not CFO + CFI (v2.9)? Investing cash flow also includes buying mutual
+    funds, FDs and other treasury investments, so cash-rich companies that park
+    surplus cash were wrongly penalised.
+
+    Falls back to CFO + CFI only when the balance-sheet rows are missing, and
+    reports which method was used. All inputs are aligned to the cash-flow years.
+    """
+    n = len(cfo)
+    fcf_sum = pat_sum = 0.0
+    used = 0
+    for i in range(max(1, n - years), n):
+        o, p = cfo[i], pat[i]
+        fa, fa0 = fixed_assets[i], fixed_assets[i - 1]
+        cw, cw0 = (cwip[i] or 0), (cwip[i - 1] or 0)
+        dep = depreciation[i]
+        if o is None or p is None or fa is None or fa0 is None or dep is None:
+            continue
+        capex = max((fa - fa0) + (cw - cw0) + dep, 0.0)
+        fcf_sum += o - capex
+        pat_sum += p
+        used += 1
+    if used >= min_years and pat_sum > 0:
+        return round(fcf_sum / pat_sum, 2), "cfo_minus_capex"
+
+    # Fallback: v2.9 proxy, but sum-based so one tiny-profit year cannot dominate
+    pairs = [(o, fi, p) for o, fi, p in zip(cfo[-years:], cfi[-years:], pat[-years:])
+             if o is not None and fi is not None and p is not None]
+    if len(pairs) >= min_years:
+        ps = sum(p for _, _, p in pairs)
+        if ps > 0:
+            return round(sum(o + fi for o, fi, _ in pairs) / ps, 2), "cfo_plus_cfi_fallback"
+    return None, "unavailable"
+
+
 def get_fundamentals(sym):
     page = _soup_with_retry(sym)
     if not page: return None
@@ -343,6 +414,9 @@ def get_fundamentals(sym):
     debtor  = _series(bs, bs_yrs, "Debtors", "Trade Receivables", "Accounts Receivable")
     cfo     = _series(cf, cf_yrs, "Cash from Operating Activity", "Operating Activity")
     cfi     = _series(cf, cf_yrs, "Cash from Investing Activity", "Investing Activity")
+    fixed_a = _series(bs, bs_yrs, "Fixed Assets", "Net Block")
+    cwip    = _series(bs, bs_yrs, "CWIP", "Capital Work in Progress")
+    deprec  = _series(pl, pl_yrs, "Depreciation")
 
     roce_hist = []
     for o, e, r, b in zip(op_prof, equity, reserv, borrow):
@@ -389,12 +463,10 @@ def get_fundamentals(sym):
         round(rec_g3 / rev_g3, 2)
         if rec_g3 is not None and rev_g3 and rev_g3 > 0 else None
     )
-    fcf_list = [
-        (o + fi) / p
-        for o, fi, p in zip(cfo, cfi, net_p)
-        if o is not None and fi is not None and p and p > 0
-    ]
-    fcf_to_pat = round(sum(fcf_list) / len(fcf_list), 2) if fcf_list else None
+    fcf_to_pat, fcf_method = compute_fcf_to_pat(
+        cfo, _align(net_p, pl_yrs, cf_yrs),
+        _align(fixed_a, bs_yrs, cf_yrs), _align(cwip, bs_yrs, cf_yrs),
+        _align(deprec, pl_yrs, cf_yrs), cfi)
 
     pe  = _num(ratios.get("stock p/e", ""))
     peg = round(pe / eps_g5, 2) if pe and eps_g5 and eps_g5 > 0 else None
@@ -419,6 +491,7 @@ def get_fundamentals(sym):
         "roce_3y_avg":       roce_3y_avg,
         "roce_history":      roce_hist[-6:],
         "fcf_to_pat":        fcf_to_pat,
+        "fcf_method":        fcf_method,
         "promoter_holding":  holding["promoter_holding"],
         "promoter_pledge":   holding["promoter_pledge"],
         "promoter_trend":    holding["promoter_trend"],
@@ -660,15 +733,22 @@ def quant_filter(data, basic):
         ph, ph is not None and ph >= cfg.MIN_PROMOTER_HOLDING,
         _fmt(ph, "%") if ph is not None else "N/A")
     pp = data["promoter_pledge"]
+    # Screener.in's public page rarely exposes a pledge row, so None is the
+    # norm. Fail-closed would empty the watchlist (all 34 v2.9 qualifiers had
+    # None). Pass, but label honestly and raise a soft flag below.
     r["Promoter Pledge"] = _check(
         pp, pp is None or pp <= cfg.MAX_PROMOTER_PLEDGE,
-        _fmt(pp, "%") if pp is not None else "0% (nil)")
+        _fmt(pp, "%") if pp is not None else "Unverified")
     peg = data["peg_ratio"]
     r["PEG Ratio"] = _check(
         peg, peg is not None and peg <= cfg.MAX_PEG_RATIO,
         _fmt(peg, decimals=2) if peg is not None else "N/A")
 
     soft_flags = []
+    if pp is None:
+        soft_flags.append("Promoter pledge unverified (check NSE/BSE filings)")
+    if data.get("fcf_method") == "cfo_plus_cfi_fallback":
+        soft_flags.append("FCF/PAT uses investing-cash-flow fallback")
     ir = data["inventory_ratio"]
     if ir is not None and ir > cfg.MAX_INVENTORY_RATIO:
         soft_flags.append(f"Inventory growing {_fmt(ir, 'x', 2)} revenue")
@@ -735,6 +815,71 @@ def queue_mark_assessed(sym, ai_result, ai_queue):
 
 
 # ── Claude AI Assessment ──────────────────────────────────────────────────────
+
+FATAL_AI_MARKERS = ("credit balance", "invalid x-api-key", "authentication",
+                    "permission", "401", "403")
+
+
+def is_fatal_ai_error(err) -> bool:
+    """Billing/auth errors: retrying won't help, stop for this run."""
+    msg = str(err).lower()
+    return any(m in msg for m in FATAL_AI_MARKERS)
+
+
+def ai_error(err) -> Dict:
+    """An operational failure. Never a FAIL verdict, never score 0."""
+    return {"verdict": "ERROR", "score": None, "ar_used": False,
+            "error": str(err)[:300], "fatal": is_fatal_ai_error(err),
+            "snapshot": ""}
+
+
+def _call_with_retry(fn, attempts=3, base_delay=4.0):
+    """Exponential backoff for transient errors (timeouts, 429, 5xx)."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as e:
+            if is_fatal_ai_error(e) or i == attempts - 1:
+                raise
+            delay = base_delay * (2 ** i)
+            log.warning(f"  AI transient error ({e}); retry in {delay:.0f}s")
+            time.sleep(delay)
+
+
+def queue_requeue_failed(entry, ai_result, ai_queue, max_attempts):
+    """Put an errored entry back in the queue instead of marking it assessed."""
+    entry["attempts"] = entry.get("attempts", 0) + 1
+    entry["last_error"] = ai_result.get("error", "")
+    if entry["attempts"] >= max_attempts:
+        ai_queue.setdefault("failed", {})[entry["sym"]] = entry
+        log.warning(f"  {entry['sym']}: gave up after {entry['attempts']} attempts")
+        return False
+    ai_queue.setdefault("pending", []).append(entry)  # back of the line
+    return True
+
+
+def write_copilot_review_queue(ai_queue, path="copilot_review_queue.md", limit=5):
+    """
+    AI_PROVIDER=copilot: export the next stocks for a Copilot scheduled task.
+    Keep this folder in OneDrive so Copilot can find the file.
+    """
+    pending = ai_queue.get("pending", [])[:limit]
+    lines = [f"# Copilot review queue ({date.today():%Y-%m-%d})", "",
+             f"{len(ai_queue.get('pending', []))} stocks pending. Next {len(pending)} below.", ""]
+    for e in pending:
+        d, b = e["data"], e["basic"]
+        lines += [f"## {e['sym']}: {e['name']}",
+                  f"- Sector: {b.get('sector')} / {b.get('industry')}",
+                  f"- Market cap: Rs {b.get('market_cap_cr')} Cr",
+                  f"- ROE {d.get('roe')}% | D/E {d.get('de_ratio')} | ROCE 3Y {d.get('roce_3y_avg')}%",
+                  f"- Revenue CAGR 5Y {d.get('revenue_growth_5y')}% | FCF/PAT {d.get('fcf_to_pat')} ({d.get('fcf_method', 'n/a')})",
+                  f"- Promoter {d.get('promoter_holding')}% | PEG {d.get('peg_ratio')}",
+                  f"- Soft flags: {', '.join(e.get('soft_flags') or []) or 'none'}",
+                  f"- About: {(d.get('about') or 'n/a')[:600]}", ""]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    log.info(f"  Copilot review queue written: {path} ({len(pending)} stocks)")
+
 
 def ai_assess(sym: str, data: Dict, basic: Dict,
               ar_context: Optional[Dict] = None) -> Dict:
@@ -808,9 +953,11 @@ Return ONLY this JSON:
 
     text = ""
     try:
-        resp = Anthropic(api_key=cfg.ANTHROPIC_API_KEY).messages.create(
+        if Anthropic is None:
+            raise RuntimeError("anthropic package not installed")
+        resp = _call_with_retry(lambda: Anthropic(api_key=cfg.ANTHROPIC_API_KEY).messages.create(
             model="claude-sonnet-4-6", max_tokens=700,
-            messages=[{"role": "user", "content": prompt}])
+            messages=[{"role": "user", "content": prompt}]))
         text = resp.content[0].text.strip()
         text = re.sub(r"```json?\s*", "", text).replace("```", "").strip()
         text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', text)
@@ -829,8 +976,7 @@ Return ONLY this JSON:
             return json.loads(text_fixed)
     except Exception as e:
         log.error(f"AI failed {sym}: {e}\n{text[:200]}")
-        return {"score": 0, "verdict": "FAIL", "ar_used": False,
-                "snapshot": "Assessment unavailable."}
+        return ai_error(e)
 
 
 # ── Links and Helpers ─────────────────────────────────────────────────────────
@@ -1043,6 +1189,25 @@ def get_portfolio_performance(perf_log):
 # ── Telegram ──────────────────────────────────────────────────────────────────
 
 def send_whatsapp(text):
+    """Telegram removed (v3.1). Saves the message to email_digest.md, which
+    the Copilot scheduled task includes in your email. A new run date
+    starts a fresh file."""
+    from datetime import date as _d
+    today = _d.today().isoformat()
+    header = f"# Screener digest ({today})"
+    try:
+        with open("email_digest.md", encoding="utf-8") as f:
+            fresh = not f.readline().startswith(header)
+    except FileNotFoundError:
+        fresh = True
+    with open("email_digest.md", "w" if fresh else "a", encoding="utf-8") as f:
+        if fresh:
+            f.write(header + "\n\n")
+        f.write(text.strip() + "\n\n---\n\n")
+    return True
+
+
+def _send_telegram_legacy(text):
     url    = f"https://api.telegram.org/bot{cfg.TELEGRAM_BOT_TOKEN}/sendMessage"
     chunks = []
     while len(text) > 4000:
@@ -1423,6 +1588,32 @@ def run_weekly_report_only():
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
+def run_ai_snapshot(ai_queue):
+    """Assess one queued stock. Errors are re-queued, never recorded as FAIL."""
+    entry = queue_pop_next(ai_queue)
+    if not entry:
+        return None
+    sym, data, basic = entry["sym"], entry["data"], entry["basic"]
+    ar_context = get_annual_report_context(sym, data.get("bse_code"))
+    log.info(f"\nCompany Snapshot: {sym}…")
+    ai = ai_assess(sym, data, basic, ar_context)
+
+    if ai.get("verdict") == "ERROR":
+        queue_requeue_failed(entry, ai, ai_queue, getattr(cfg, "MAX_AI_ATTEMPTS", 3))
+        if ai.get("fatal"):
+            send_whatsapp(
+                "⚠️ *Screener ops alert*\nAI assessment is failing with a "
+                f"billing/auth error. {sym} was re-queued, not rejected.\n"
+                f"`{ai.get('error', '')[:150]}`")
+        return ai
+
+    queue_mark_assessed(sym, ai, ai_queue)
+    send_whatsapp(format_company_snapshot(entry, ai, queue_peek_next(ai_queue)))
+    log.info(f"  {sym}: {ai.get('verdict', '?')} ({ai.get('score', 0)}/10) "
+             f"| annual report: {'yes' if ar_context else 'no'}")
+    return ai
+
+
 def main():
     mode = os.getenv("SCREENER_MODE", "screener").lower()
     if mode == "weekly_report":
@@ -1434,7 +1625,7 @@ def main():
     is_first  = today.day == 1
 
     log.info("=" * 60)
-    log.info(f"NSE Screener v2.9  |  {today.strftime('%A, %d %b %Y')}")
+    log.info(f"NSE Screener v3.0  |  {today.strftime('%A, %d %b %Y')}")
     log.info("=" * 60)
 
     alerts_log = load_json(ALERTS_LOG_PATH,      {})
@@ -1536,27 +1727,12 @@ def main():
         time.sleep(2)
 
     # ── 3. COMPANY SNAPSHOT with annual report ────────────────────────────────
-    if ai_queue.get("pending"):
-        entry = queue_pop_next(ai_queue)
-        if entry:
-            sym   = entry["sym"]
-            data  = entry["data"]
-            basic = entry["basic"]
-
-            # Fetch annual report — ISIN primary, BSE code fallback
-            ar_context = get_annual_report_context(sym, data.get("bse_code"))
-
-            log.info(f"\nCompany Snapshot: {sym}…")
-            ai        = ai_assess(sym, data, basic, ar_context)
-            queue_mark_assessed(sym, ai, ai_queue)
-            next_name = queue_peek_next(ai_queue)
-
-            send_whatsapp(format_company_snapshot(entry, ai, next_name))
-            log.info(
-                f"  {sym}: {ai.get('verdict', '?')} ({ai.get('score', 0)}/10) "
-                f"| annual report: {'yes' if ar_context else 'no'}"
-            )
-    else:
+    provider = getattr(cfg, "AI_PROVIDER", "anthropic").lower()
+    if provider == "copilot":
+        write_copilot_review_queue(ai_queue)
+    elif provider == "anthropic" and ai_queue.get("pending"):
+        run_ai_snapshot(ai_queue)
+    elif not ai_queue.get("pending"):
         log.info("\nQueue empty — no snapshot today")
 
     save_json(AI_QUEUE_PATH,    ai_queue)

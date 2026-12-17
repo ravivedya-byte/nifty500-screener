@@ -3938,23 +3938,11 @@
       "cash_flow_note": "An FCF to PAT ratio of 1.8 indicates that reported earnings are being substantiated and exceeded by actual cash generation, which is a credible signal of earnings quality.",
       "forensic_note": "No material concerns identified from available data."
     },
-    "ADANIPOWER": {
-      "date_assessed": "2026-05-07",
-      "score": 0,
-      "verdict": "FAIL",
-      "snapshot": "Assessment unavailable."
-    },
     "BANCOINDIA": {
       "date_assessed": "2026-05-07",
       "score": 8,
       "verdict": "STRONG PASS",
       "snapshot": "Banco Products (India) Ltd is an auto components manufacturer supplying gaskets, cooling systems, and sealing solutions primarily to original equipment manufacturers in the Indian automotive sector. The company serves passenger vehicle, commercial vehicle, and tractor segments, positioning it across multiple end markets within the broader automotive value chain. Its products are considered critical consumables in engine and thermal management assemblies, giving it a recurring demand profile tied closely to both vehicle production volumes and the aftermarket replacement cycle.\n\nWhat stands out financially is the combination of sustained capital efficiency and disciplined balance sheet management. ROCE has averaged approximately 30% over three years while the debt to equity ratio currently remains modest at 0.45, suggesting the business has not leaned heavily on leverage to drive returns. Free cash flow conversion at 0.75 times reported earnings appears healthy, and the five year revenue CAGR of 19.1% alongside a PEG of 0.55 suggests the market may not yet be fully pricing the growth trajectory. The longer-term question worth monitoring is whether volumes hold as the Indian auto sector navigates an evolving powertrain mix, particularly the gradual shift toward electric vehicles, which could alter demand for certain conventional engine components over time."
-    },
-    "CEINSYS": {
-      "date_assessed": "2026-05-07",
-      "score": 0,
-      "verdict": "FAIL",
-      "snapshot": "Assessment unavailable."
     },
     "CEMPRO": {
       "date_assessed": "2026-05-08",
@@ -3997,104 +3985,6 @@
       "verdict": "STRONG PASS",
       "ar_used": false,
       "snapshot": "Ganesh Housing Ltd is a real estate developer based in Gujarat, India, primarily engaged in the development of residential and commercial properties. The company appears to focus on mid-segment housing projects, plotted developments, and mixed-use real estate, serving retail homebuyers and commercial occupants predominantly within the Gujarat market. Its operations suggest a regionally concentrated model with a relatively tight geographic footprint, which may underpin both its operational efficiency and its exposure to local demand cycles.\n\nWhat stands out financially is the combination of strong capital efficiency and an unusually conservative balance sheet for the sector, with a debt-to-equity ratio of 0.03 suggesting the company funds growth largely through internal accruals. Return on equity of 37.8% and a three-year average ROCE of 33.9% appear well above sector norms, while a free cash flow to PAT ratio of 1.25 suggests earnings are being supported by, rather than running ahead of, actual cash generation. Revenue growing at a five-year CAGR of 31.8% alongside a PEG of 0.23 currently implies the market may not be fully pricing in the growth trajectory, though the longer-term question worth monitoring is whether this level of capital efficiency and cash conversion can be sustained as the company potentially scales beyond its core Gujarat base into more competitive or capital-intensive geographies."
-    },
-    "GOKULAGRO": {
-      "date_assessed": "2026-06-11",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "GPTINFRA": {
-      "date_assessed": "2026-06-15",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "GULFOILLUB": {
-      "date_assessed": "2026-06-17",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "HBLENGINE": {
-      "date_assessed": "2026-07-06",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "JAIBALAJI": {
-      "date_assessed": "2026-07-08",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "JSL": {
-      "date_assessed": "2026-07-14",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "JUBLCPL": {
-      "date_assessed": "2026-07-16",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "KKCL": {
-      "date_assessed": "2026-07-21",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "MBEL": {
-      "date_assessed": "2026-07-24",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "NATIONALUM": {
-      "date_assessed": "2026-07-30",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "PICCADIL": {
-      "date_assessed": "2026-08-18",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "POWERICA": {
-      "date_assessed": "2026-11-06",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "SHAKTIPUMP": {
-      "date_assessed": "2026-11-10",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
-    },
-    "SILVERTUC": {
-      "date_assessed": "2026-11-27",
-      "score": 0,
-      "verdict": "FAIL",
-      "ar_used": false,
-      "snapshot": "Assessment unavailable."
     }
   }
 }
