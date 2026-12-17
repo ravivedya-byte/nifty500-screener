@@ -84,8 +84,7 @@ def build():
         for r in body:
             if r[0] == last and len(r) >= 6 and r[3] == "1":
                 near.append({"date": r[0], "symbol": r[1], "name": r[2],
-                             "failed_rule": r[4], "value": r[5],
-                             "threshold_or_note": r[6] if len(r) > 6 else ""})
+                             "failed_rule": r[4], "value": r[5]})
 
     out = {
         "generated": date.today().isoformat(),
